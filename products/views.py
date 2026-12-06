@@ -310,11 +310,12 @@ def checkout(request):
     return render(request, 'products/checkout.html', context)
 
 
+@login_required
 def payment_success(request, order_id):
     """Display payment success page."""
 
     try:
-        order = Order.objects.get(id=order_id)
+        order = Order.objects.get(id=order_id, user=request.user)
         context = {'order': order}
         return render(request, 'products/payment_success.html', context)
     except Order.DoesNotExist:
